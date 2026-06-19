@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Logs - DMR Control Center{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Logs em Tempo Real</h1>
+    <p class="muted mb-0">Abas por servico com filtro por nivel e busca.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <select class="form-select" id="level-filter" style="width: 150px;">
+      <option value="">Todos</option>
+      <option>INFO</option><option>WARNING</option><option>ERROR</option><option>DEBUG</option>
+    </select>
+    <input class="form-control" id="text-filter" placeholder="Buscar texto" style="width: 260px;">
+    <button class="btn btn-success" id="start-log" type="button">Iniciar</button>
+    <button class="btn btn-outline-warning" id="stop-log" type="button">Pausar tela</button>
+    <button class="btn btn-outline-light" id="clear-screen" type="button">Limpar tela</button>
+    <button class="btn btn-outline-danger" id="clear-file" type="button">Limpar arquivo</button>
+    <button class="btn btn-outline-info" id="start-recording" type="button">Ativar logs</button>
+    <button class="btn btn-outline-danger" id="stop-recording" type="button">Parar logs</button>
+  </div>
+</div>
+<ul class="nav nav-tabs border-secondary" id="log-tabs">
+  <li class="nav-item"><button class="nav-link active" data-service="hblink">HBLink</button></li>
+  <li class="nav-item"><button class="nav-link" data-service="webptt">WebPTT</button></li>
+  <li class="nav-item"><button class="nav-link" data-service="ipsc2hbp">IPSC2HBP</button></li>
+  <li class="nav-item"><button class="nav-link" data-service="hytera">Hytera</button></li>
+</ul>
+<div class="d-flex align-items-center gap-2 mt-3 muted small">
+  <span class="status-dot" id="log-dot"></span>
+  <span id="log-status">conectando</span>
+  <span class="ms-2" id="recording-status">gravacao: {{ 'ativa' if log_recording else 'parada' }}</span>
+</div>
+<div class="log-box mt-3" id="log-box"></div>
+{% endblock %}
+{% block scripts %}
+<script>
+let active = 'hblink';
+let socket;
+let lines = [];
+let streaming = false;
+const box = document.getElementById('log-box');
+const statusText = document.getElementById('log-status');
+const statusDot = document.getElementById('log-dot');
+const recordingStatus = document.getElementById('recording-status');
+
+function setLogStatus(text, online) {
+  statusText.textContent = text;
+  statusDot.style.background = online ? 'var(--dmr-green)' : 'var(--dmr-yellow)';
+}
+
+function connectLog(service) {
+  active = service;
+  lines = [];
+  box.textContent = '';
+  if (socket) socket.close();
+  streaming = true;
+  setLogStatus(`lendo ${service}`, true);
+  socket = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/logs/${service}`);
+  socket.onmessage = event => {
+    lines.push(event.data);
+    if (lines.length > 1000) lines.shift();
+    renderLines();
+  };
+  socket.onclose = () => {
+    if (streaming) setLogStatus('conexao de log fechada', false);
+  };
+  socket.onerror = () => setLogStatus('erro no log', false);
+}
+
+function stopLog() {
+  streaming = false;
+  if (socket) socket.close();
+  setLogStatus(`visualizacao pausada em ${active}`, false);
+}
+
+function renderLines() {
+  const level = document.getElementById('level-filter').value;
+  const term = document.getElementById('text-filter').value.toLowerCase();
+  const visible = lines.filter(line => {
+    if (level && !line.includes(level)) return false;
+    if (term && !line.toLowerCase().includes(term)) return false;
+    return true;
+  });
+  box.textContent = visible.length ? visible.join('\n') : 'aguardando logs...';
+  box.scrollTop = box.scrollHeight;
+}
+
+document.querySelectorAll('#log-tabs button').forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll('#log-tabs .nav-link').forEach(el => el.classList.remove('active'));
+    button.classList.add('active');
+    connectLog(button.dataset.service);
+  };
+});
+document.getElementById('level-filter').onchange = renderLines;
+document.getElementById('text-filter').oninput = renderLines;
+document.getElementById('start-log').onclick = () => connectLog(active);
+document.getElementById('stop-log').onclick = stopLog;
+document.getElementById('clear-screen').onclick = () => {
+  lines = [];
+  renderLines();
+};
+document.getElementById('clear-file').onclick = async () => {
+  if (!confirm(`Limpar o arquivo de log de ${active}?`)) return;
+  const response = await fetch(`/logs/${active}/clear`, {method: 'POST'});
+  if (!response.ok) {
+    setLogStatus('falha ao limpar arquivo', false);
+    return;
+  }
+  lines = [];
+  renderLines();
+  setLogStatus(`arquivo ${active}.log limpo`, true);
+};
+async function setRecording(action) {
+  const label = action === 'start' ? 'ativar' : 'parar';
+  if (!confirm(`${label} gravacao de logs? Os servicos DMR serao reiniciados.`)) return;
+  setLogStatus(`${label} logs...`, false);
+  const response = await fetch(`/logs/recording/${action}`, {method: 'POST'});
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.ok) {
+    setLogStatus(payload.error || 'falha ao alterar logs', false);
+    return;
+  }
+  recordingStatus.textContent = `gravacao: ${payload.enabled ? 'ativa' : 'parada'}`;
+  lines = [];
+  connectLog(active);
+}
+document.getElementById('start-recording').onclick = () => setRecording('start');
+document.getElementById('stop-recording').onclick = () => setRecording('stop');
+connectLog(active);
+</script>
+{% endblock %}

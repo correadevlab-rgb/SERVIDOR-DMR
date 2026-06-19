@@ -1,0 +1,86 @@
+INFO - 2026-06-19 13:43:39,220 - hytera-homebrew-bridge.py - Hytera Homebrew Bridge
+INFO - 2026-06-19 13:43:39,220 - hytera-homebrew-bridge.py - This project is experimental, use at your own risk
+
+DEBUG - 2026-06-19 13:43:39,221 - hytera-homebrew-bridge.py - Package hytera-homebrew-bridge is not installed, trying locally
+
+DEBUG - 2026-06-19 13:43:39,486 - asyncio - Using selector: EpollSelector
+INFO - 2026-06-19 13:43:39,490 - BridgeSettings - Settings Loaded
+INFO - 2026-06-19 13:43:39,490 - BridgeSettings - Hytera Repeater is expected to connect at 0.0.0.0 and ports [MASTER PORT: 50000] [DMR PORT: 50001] [RDAC PORT: 50002]
+INFO - 2026-06-19 13:43:39,490 - BridgeSettings - Upstream Homebrew/MMDVM server is expected at 127.0.0.1:54000
+
+DEBUG - 2026-06-19 13:43:39,491 - HyteraP2PProtocol - connection prepared
+DEBUG - 2026-06-19 13:43:39,491 - HyteraDMRProtocol - connection prepared
+DEBUG - 2026-06-19 13:43:39,492 - HyteraRDACProtocol - connection prepared
+INFO - 2026-06-19 13:43:44,497 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:43:44,497 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:43:49,502 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:43:49,503 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:43:54,508 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:43:54,509 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:43:59,512 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:43:59,513 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:04,517 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:04,517 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:09,522 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:09,523 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:14,528 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:14,528 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:19,534 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:19,535 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:24,541 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:24,541 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:29,547 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:29,547 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:34,552 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:34,553 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:39,556 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:39,557 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:44,562 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:44,563 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:49,569 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:49,570 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:54,572 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:54,573 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:44:59,577 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:44:59,577 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:04,583 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:04,584 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:09,588 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:09,588 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:14,594 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:14,595 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:19,601 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:19,601 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:24,604 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:24,604 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:29,611 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:29,611 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:34,617 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:34,618 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:39,621 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:39,621 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:44,627 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:44,628 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:49,634 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:49,636 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:54,642 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:54,642 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:45:59,648 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:45:59,649 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:46:04,652 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:46:04,653 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:46:09,656 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:46:09,657 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+INFO - 2026-06-19 13:46:14,663 - MMDVMProtocol - Sending Login Request
+INFO - 2026-06-19 13:46:14,663 - MMDVMProtocol - Not sending packet, waiting for Hytera repeater to connect first
+WARNING - 2026-06-19 13:46:16,260 - HyteraP2PProtocol - Self Disconnect
+DEBUG - 2026-06-19 13:46:16,260 - HyteraP2PProtocol - Sending Connection Reset
+ERROR - 2026-06-19 13:46:16,261 - asyncio - Fatal write error on datagram transport
+protocol: <hytera_homebrew_bridge.lib.hytera_protocols.HyteraP2PProtocol object at 0x7f0e37c19400>
+transport: <_SelectorDatagramTransport fd=6 read=polling write=<idle, bufsize=0>>
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/asyncio/selector_events.py", line 1268, in sendto
+    self._sock.sendto(data, addr)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+TypeError: sendto(): AF_INET address must be tuple, not NoneType
+INFO - 2026-06-19 13:46:16,303 - hytera-homebrew-bridge.py - Hytera Homebrew Bridge Ended

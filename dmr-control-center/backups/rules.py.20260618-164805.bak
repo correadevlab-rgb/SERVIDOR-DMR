@@ -1,0 +1,15 @@
+# Gerado pelo DMR Control Center.
+# BRIDGES = conferencia tradicional HBLink.
+# ROUTES = roteamento direcional de TG: origem -> destino.
+
+BRIDGES = {}
+
+ROUTES = []
+
+UNIT = []
+
+if __name__ == '__main__':
+    from pprint import pprint
+    pprint(BRIDGES)
+    pprint(ROUTES)
+    print(UNIT)

@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "created_at": 1781789483,
+      "must_change_password": true,
+      "password_hash": "pbkdf2_sha256$260000$251GdUed0SsYpS4BG3Bnog$rYVpW56n1sXm823g97vb08Nq9CFigyuUvVaNMv1bX7U",
+      "role": "admin",
+      "username": "admin"
+    }
+  ]
+}

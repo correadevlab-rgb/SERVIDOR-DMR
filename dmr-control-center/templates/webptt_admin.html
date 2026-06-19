@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}WebPTT Admin - DMR Control Center{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 mb-1">WebPTT Admin</h1>
+  <p class="muted mb-0">Monitoramento administrativo do WebPTT e TGs disponiveis.</p>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="dmr-card p-3"><div class="metric">Clientes conectados</div><div class="display-6">{{ snapshot.health.get('clients', 0) }}</div></div></div>
+  <div class="col-md-4"><div class="dmr-card p-3"><div class="metric">WebPTT</div><div class="display-6">{{ 'ONLINE' if snapshot.health.get('ok') else 'OFFLINE' }}</div></div></div>
+  <div class="col-md-4"><div class="dmr-card p-3"><div class="metric">TG ativa</div><div class="display-6">{{ snapshot.status.get('active_tg', '-') }}</div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-xl-6">
+    <div class="dmr-card p-3">
+      <h2 class="h5">TGs disponiveis</h2>
+      <table class="table">
+        <thead><tr><th>Bridge</th><th>Sistema</th><th>TG</th><th>Slot</th><th>Ativo</th></tr></thead>
+        <tbody>
+        {% for tg in snapshot.talkgroups.get('talkgroups', []) %}
+          <tr><td>{{ tg.bridge }}</td><td>{{ tg.system }}</td><td>{{ tg.tgid }}</td><td>{{ tg.slot }}</td><td>{{ tg.active }}</td></tr>
+        {% else %}
+          {% for route in routes %}
+          <tr><td>{{ route.name }}</td><td>{{ route.source_system }}</td><td>{{ route.source_tgid }}</td><td>{{ route.source_ts }}</td><td>{{ route.active }}</td></tr>
+          {% endfor %}
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="dmr-card p-3">
+      <h2 class="h5">Radios Web conectados</h2>
+      <table class="table">
+        <thead><tr><th>Endereco</th><th>ID DMR</th><th>TG</th><th>Slot</th><th>TX</th></tr></thead>
+        <tbody>
+        {% for client in snapshot.status.get('clients', []) %}
+          <tr>
+            <td>{{ client.remote_addr }}</td>
+            <td>{{ client.radio_id or '-' }}</td>
+            <td>{{ 'todos' if client.sub_all else (client.tgid or '-') }}</td>
+            <td>{{ client.slot or '-' }}</td>
+            <td>{{ 'sim' if client.tx_owner else 'nao' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="muted">Nenhum radio web conectado.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <h2 class="h5 mt-4">Chamadas ativas</h2>
+      <pre class="code-preview"><code>{{ snapshot.status.get('active_calls', [])|tojson(indent=2) }}</code></pre>
+    </div>
+  </div>
+</div>
+{% endblock %}

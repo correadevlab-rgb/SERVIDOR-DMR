@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Usuarios - DMR Control Center{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 mb-1">Usuarios</h1>
+  <p class="muted mb-0">Login obrigatorio com senha criptografada em arquivo local.</p>
+</div>
+<div class="row g-3">
+  <div class="col-xl-6">
+    <div class="dmr-card p-3">
+      <h2 class="h5">Usuarios cadastrados</h2>
+      <table class="table">
+        <thead><tr><th>Usuario</th><th>Papel</th><th>Trocar senha</th></tr></thead>
+        <tbody>
+        {% for item in users %}
+        <tr><td>{{ item.username }}</td><td>{{ item.role }}</td><td>{{ 'sim' if item.must_change_password else 'nao' }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <form class="dmr-card p-3" method="post" action="/users/password">
+      <h2 class="h5">Alterar senha do admin</h2>
+      <div class="mb-3"><label class="form-label">Nova senha</label><input class="form-control" name="password" type="password" minlength="8" required></div>
+      <div class="mb-3"><label class="form-label">Confirmar senha</label><input class="form-control" name="confirm" type="password" minlength="8" required></div>
+      <button class="btn btn-primary">Salvar senha</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

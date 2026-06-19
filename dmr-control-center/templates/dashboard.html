@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - DMR Control Center{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Dashboard</h1>
+    <p class="muted mb-0">Estado operacional do laboratorio DMR.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <form method="post" action="/service/all/start"><button class="btn btn-success">START ALL</button></form>
+    <form method="post" action="/service/all/stop"><button class="btn btn-danger">STOP ALL</button></form>
+    <form method="post" action="/service/all/restart"><button class="btn btn-warning">RESTART ALL</button></form>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6 col-xl-3">
+    <div class="dmr-card p-3">
+      <div class="metric">CPU do servidor</div>
+      <div class="display-6" id="host-cpu">{{ host.cpu }}%</div>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="dmr-card p-3">
+      <div class="metric">RAM</div>
+      <div class="h4 mb-0" id="host-ram">{{ host.ram_used }} / {{ host.ram_total }}</div>
+      <div class="muted" id="host-ram-percent">{{ host.ram_percent }}%</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3" id="service-grid">
+  {% for svc in status %}
+  <div class="col-xl-4" data-service-card="{{ svc.key }}">
+    <div class="dmr-card p-3 h-100">
+      <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+        <div>
+          <h2 class="h5 mb-1">{{ svc.label }}</h2>
+          <div class="muted small">{{ svc.unit }}</div>
+        </div>
+        <span class="status-pill state-{{ svc.state }}"><span class="status-dot"></span><span data-field="state">{{ svc.state }}</span></span>
+      </div>
+      <div class="row g-2 mb-3">
+        <div class="col-6"><div class="metric">CPU</div><strong data-field="cpu">{{ svc.cpu }}%</strong></div>
+        <div class="col-6"><div class="metric">RAM</div><strong data-field="ram">{{ svc.ram_human }}</strong></div>
+        <div class="col-6"><div class="metric">Uptime</div><strong data-field="uptime">{{ svc.uptime }}</strong></div>
+        <div class="col-6"><div class="metric">Portas</div><strong data-field="ports">{{ svc.ports|join(', ') if svc.ports else '-' }}</strong></div>
+      </div>
+      <div class="d-flex gap-2">
+        <form method="post" action="/service/{{ svc.key }}/start"><button class="btn btn-sm btn-success">START</button></form>
+        <form method="post" action="/service/{{ svc.key }}/stop"><button class="btn btn-sm btn-danger">STOP</button></form>
+        <form method="post" action="/service/{{ svc.key }}/restart"><button class="btn btn-sm btn-warning">RESTART</button></form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/status`);
+ws.onmessage = event => {
+  const payload = JSON.parse(event.data);
+  document.getElementById('host-cpu').textContent = `${payload.host.cpu}%`;
+  document.getElementById('host-ram').textContent = `${payload.host.ram_used} / ${payload.host.ram_total}`;
+  document.getElementById('host-ram-percent').textContent = `${payload.host.ram_percent}%`;
+  for (const svc of payload.services) {
+    const card = document.querySelector(`[data-service-card="${svc.key}"]`);
+    if (!card) continue;
+    const pill = card.querySelector('.status-pill');
+    pill.className = `status-pill state-${svc.state}`;
+    card.querySelector('[data-field="state"]').textContent = svc.state;
+    card.querySelector('[data-field="cpu"]').textContent = `${svc.cpu}%`;
+    card.querySelector('[data-field="ram"]').textContent = svc.ram_human;
+    card.querySelector('[data-field="uptime"]').textContent = svc.uptime;
+    card.querySelector('[data-field="ports"]').textContent = svc.ports.length ? svc.ports.join(', ') : '-';
+  }
+};
+</script>
+{% endblock %}
+

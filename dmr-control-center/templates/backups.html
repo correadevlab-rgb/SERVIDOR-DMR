@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Backups - DMR Control Center{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 mb-1">Backups</h1>
+  <p class="muted mb-0">Toda gravacao cria backup automatico antes de sobrescrever o arquivo real.</p>
+</div>
+<div class="dmr-card p-3">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Arquivo</th><th>Destino</th><th>Tamanho</th><th>Data</th><th></th></tr></thead>
+      <tbody>
+      {% for backup in backups %}
+        <tr>
+          <td>{{ backup.name }}</td>
+          <td>{{ backup.target or '-' }}</td>
+          <td>{{ backup.size }} bytes</td>
+          <td>{{ backup.mtime }}</td>
+          <td>
+            <form method="post" action="/backups/restore" onsubmit="return confirm('Restaurar este backup? O arquivo atual tambem sera salvo antes.');">
+              <input type="hidden" name="name" value="{{ backup.name }}">
+              <button class="btn btn-sm btn-warning">Restaurar</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="muted">Nenhum backup ainda.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

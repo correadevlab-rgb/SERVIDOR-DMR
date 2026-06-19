@@ -1,0 +1,8 @@
+BRIDGES = {'COROATÁ': [{'SYSTEM': 'MASTER-1', 'TS': 1, 'TGID': 29, 'ACTIVE': True, 'TIMEOUT': 2, 'TO_TYPE': 'NONE', 'ON': [], 'OFF': [], 'RESET': []}]}
+
+UNIT = []
+
+if __name__ == '__main__':
+    from pprint import pprint
+    pprint(BRIDGES)
+    print(UNIT)

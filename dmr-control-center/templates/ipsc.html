@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Motorola IPSC2HBP - DMR Control Center{% endblock %}
+{% block content %}
+{% set ipsc = data.get('ipsc', {}) %}
+{% set hbp = data.get('hbp', {}) %}
+<div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Motorola IPSC2HBP</h1>
+    <p class="muted mb-0">Editor completo do ipsc2hbp.toml.</p>
+  </div>
+  <form method="post"><input type="hidden" name="action" value="backup"><button class="btn btn-outline-light">Backup</button></form>
+</div>
+<form method="post" class="dmr-card p-3 p-lg-4">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Modo</label>
+      <select class="form-select" name="mode" id="ipsc-mode">
+        <option value="MASTER" {{ 'selected' if ipsc.get('mode') == 'MASTER' else '' }}>MASTER</option>
+        <option value="PEER" {{ 'selected' if ipsc.get('mode') == 'PEER' else '' }}>PEER</option>
+      </select>
+    </div>
+    <div class="col-md-4 master-field">
+      <label class="form-label">bind_ip</label>
+      <input class="form-control" name="bind_ip" value="{{ ipsc.get('bind_ip', '0.0.0.0') }}">
+    </div>
+    <div class="col-md-4 master-field">
+      <label class="form-label">bind_port</label>
+      <input class="form-control" name="bind_port" value="{{ ipsc.get('bind_port', 50000) }}">
+    </div>
+    <div class="col-md-4 master-field">
+      <label class="form-label">master_id</label>
+      <input class="form-control" name="master_id" value="{{ ipsc.get('ipsc_master_id', '') }}">
+    </div>
+    <div class="col-md-4 peer-field">
+      <label class="form-label">master_ip</label>
+      <input class="form-control" name="master_ip" value="{{ ipsc.get('master_ip', '127.0.0.1') }}">
+    </div>
+    <div class="col-md-4 peer-field">
+      <label class="form-label">master_port</label>
+      <input class="form-control" name="master_port" value="{{ ipsc.get('master_port', 50000) }}">
+    </div>
+    <div class="col-md-4 peer-field">
+      <label class="form-label">peer_id</label>
+      <input class="form-control" name="peer_id" value="{{ ipsc.get('ipsc_master_id', '') }}">
+    </div>
+    <div class="col-md-4"><label class="form-label">passphrase</label><input class="form-control" name="passphrase" value="{{ hbp.get('passphrase', '') }}"></div>
+    <div class="col-md-4"><label class="form-label">callsign</label><input class="form-control" name="callsign" value="{{ hbp.get('callsign', '') }}"></div>
+    <div class="col-md-4"><label class="form-label">hbp_id</label><input class="form-control" name="hbp_id" value="{{ hbp.get('hbp_repeater_id', '') }}"></div>
+    <div class="col-md-4"><label class="form-label">hbp_master_ip</label><input class="form-control" name="hbp_master_ip" value="{{ hbp.get('master_ip', '127.0.0.1') }}"></div>
+    <div class="col-md-4"><label class="form-label">hbp_master_port</label><input class="form-control" name="hbp_master_port" value="{{ hbp.get('master_port', 54000) }}"></div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 mt-4">
+    <button class="btn btn-primary" name="action" value="save">Salvar</button>
+    <button class="btn btn-warning" name="action" value="apply">Aplicar</button>
+    <button class="btn btn-outline-warning" type="submit" form="restart-ipsc">Reiniciar Serviço</button>
+  </div>
+</form>
+<form id="restart-ipsc" method="post" action="/service/ipsc2hbp/restart"></form>
+{% endblock %}
+{% block scripts %}
+<script>
+function updateMode() {
+  const peer = document.getElementById('ipsc-mode').value === 'PEER';
+  document.querySelectorAll('.peer-field').forEach(el => el.style.display = peer ? '' : 'none');
+  document.querySelectorAll('.master-field').forEach(el => el.style.display = peer ? 'none' : '');
+}
+document.getElementById('ipsc-mode').addEventListener('change', updateMode);
+updateMode();
+</script>
+{% endblock %}
+

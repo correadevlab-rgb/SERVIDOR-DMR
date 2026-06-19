@@ -1,0 +1,38 @@
+2026-06-19 13:43:36,246 INFO [ipsc2hbp] ipsc2hbp starting — ipsc=PEER  id=100002  master=172.16.1.10:50000  local=0.0.0.0:50005  hbp_id=100002  upstream=127.0.0.1:54000  hbp_mode=TRACKING
+2026-06-19 13:43:36,295 INFO [ipsc.protocol] IPSC peer socket bound — connecting to master 172.16.1.10:50000 as id=100002
+2026-06-19 13:43:36,297 INFO [ipsc2hbp] IPSC peer socket bound — 0.0.0.0:50005
+2026-06-19 13:43:36,369 INFO [ipsc.protocol] IPSC peer: registered with master id=3996 at 172.16.1.10:50000  peers=10
+2026-06-19 13:43:36,370 INFO [hbp.protocol] HBP client activated
+2026-06-19 13:43:36,371 INFO [hbp.protocol] HBP: → RPTL  radio_id=100002
+2026-06-19 13:43:36,371 INFO [hbp.protocol] HBP: UDP endpoint created → 127.0.0.1:54000
+2026-06-19 13:43:36,371 INFO [hbp.protocol] HBP: ← RPTACK+salt  → RPTK
+2026-06-19 13:43:36,372 INFO [hbp.protocol] HBP: ← RPTACK(auth)  → RPTC (302 bytes)
+2026-06-19 13:43:36,373 INFO [hbp.protocol] HBP: ← RPTACK(config)  CONNECTED to 127.0.0.1:54000
+2026-06-19 13:43:36,374 INFO [translate.translator] HBP connected
+2026-06-19 13:44:06,501 INFO [translate.translator] IPSC call start: src=1  tg=29  ts=1  stream=9762ff2f  ipsc_id=0x48
+2026-06-19 13:44:06,503 INFO [translate.translator] HBP call start: src=1  tg=60  ts=1  stream=9762ff2f  ipsc_id=0x01
+2026-06-19 13:44:09,831 INFO [translate.translator] IPSC call end:   src=1  tg=29  ts=1  stream=9762ff2f  ipsc_id=0x48
+2026-06-19 13:44:09,832 INFO [translate.translator] HBP call end:   src=1  tg=60  ts=1  stream=9762ff2f  ipsc_id=0x01  ipsc_packets=57
+2026-06-19 13:44:12,736 INFO [translate.translator] IPSC call start: src=1  tg=29  ts=1  stream=bc735dbf  ipsc_id=0x49
+2026-06-19 13:44:12,738 INFO [translate.translator] HBP call start: src=1  tg=60  ts=1  stream=bc735dbf  ipsc_id=0x02
+2026-06-19 13:44:14,885 INFO [translate.translator] IPSC call end:   src=1  tg=29  ts=1  stream=bc735dbf  ipsc_id=0x49
+2026-06-19 13:44:14,886 INFO [translate.translator] HBP call end:   src=1  tg=60  ts=1  stream=bc735dbf  ipsc_id=0x02  ipsc_packets=39
+2026-06-19 13:46:08,753 INFO [translate.translator] HBP call start: src=3558877  tg=29  ts=1  stream=e0c68b6f  ipsc_id=0x03
+2026-06-19 13:46:10,074 INFO [translate.translator] HBP call end:   src=3558877  tg=29  ts=1  stream=e0c68b6f  ipsc_id=0x03  ipsc_packets=24
+2026-06-19 13:47:47,867 INFO [translate.translator] IPSC call start: src=1  tg=29  ts=1  stream=33a6ce87  ipsc_id=0x4a
+2026-06-19 13:47:47,870 INFO [translate.translator] HBP call start: src=1  tg=60  ts=1  stream=33a6ce87  ipsc_id=0x04
+2026-06-19 13:48:01,437 WARNING [translate.translator] IPSC→HBP call timeout: ts=1 stream=33a6ce87 — no voice for 13.5s, clearing
+2026-06-19 13:48:01,437 WARNING [translate.translator] HBP→IPSC call timeout: ts=1 — no voice for 13.5s, clearing
+2026-06-19 13:48:38,251 INFO [translate.translator] HBP call start: src=1234567  tg=29  ts=1  stream=e0c8d365  ipsc_id=0x05
+2026-06-19 13:48:39,511 INFO [translate.translator] HBP call end:   src=1234567  tg=29  ts=1  stream=e0c8d365  ipsc_id=0x05  ipsc_packets=23
+2026-06-19 13:48:42,236 INFO [translate.translator] HBP call start: src=1234567  tg=60  ts=1  stream=e0c8e2fa  ipsc_id=0x06
+2026-06-19 13:48:44,218 INFO [translate.translator] HBP call end:   src=1234567  tg=60  ts=1  stream=e0c8e2fa  ipsc_id=0x06  ipsc_packets=35
+2026-06-19 13:49:06,481 WARNING [hbp.protocol] HBP socket error: [Errno 111] Connection refused
+2026-06-19 13:49:06,482 WARNING [translate.translator] HBP disconnected
+2026-06-19 13:49:06,482 INFO [hbp.protocol] HBP: reconnecting in 5s
+2026-06-19 13:49:11,484 INFO [hbp.protocol] HBP: → RPTL  radio_id=100002
+2026-06-19 13:49:11,485 INFO [hbp.protocol] HBP: UDP endpoint created → 127.0.0.1:54000
+2026-06-19 13:49:11,486 INFO [hbp.protocol] HBP: ← RPTACK+salt  → RPTK
+2026-06-19 13:49:11,486 INFO [hbp.protocol] HBP: ← RPTACK(auth)  → RPTC (302 bytes)
+2026-06-19 13:49:11,487 INFO [hbp.protocol] HBP: ← RPTACK(config)  CONNECTED to 127.0.0.1:54000
+2026-06-19 13:49:11,487 INFO [translate.translator] HBP connected

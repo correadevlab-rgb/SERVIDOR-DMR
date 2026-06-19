@@ -1,0 +1,18 @@
+[Unit]
+Description=Hytera Homebrew Bridge
+After=network-online.target hblink.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fabiano
+WorkingDirectory=/home/fabiano/Documentos/SERVIDOR-DMR/Hytera_Homebrew_Bridge
+ExecStart=/home/fabiano/Documentos/SERVIDOR-DMR/Hytera_Homebrew_Bridge/venv/bin/python3 bin/hytera-homebrew-bridge.py settings.ini
+Restart=on-failure
+RestartSec=3
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

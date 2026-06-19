@@ -1,0 +1,19 @@
+[Unit]
+Description=Motorola IPSC to Homebrew Bridge
+After=network-online.target hblink.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fabiano
+WorkingDirectory=/home/fabiano/Documentos/SERVIDOR-DMR/ipsc2hbp
+Environment=IPSC2HBP_LOG_LEVEL=INFO
+EnvironmentFile=-/home/fabiano/Documentos/SERVIDOR-DMR/dmr-control-center/dmr.env
+ExecStart=/home/fabiano/Documentos/SERVIDOR-DMR/ipsc2hbp/venv/bin/python3 ipsc2hbp.py --log-level ${IPSC2HBP_LOG_LEVEL}
+Restart=on-failure
+RestartSec=3
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

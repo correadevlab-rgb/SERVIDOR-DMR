@@ -1,0 +1,19 @@
+[Unit]
+Description=DMR Control Center
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fabiano
+WorkingDirectory=/home/fabiano/Documentos/SERVIDOR-DMR/dmr-control-center
+Environment=DMR_COOKIE_SECURE=0
+EnvironmentFile=-/home/fabiano/Documentos/SERVIDOR-DMR/dmr-control-center/dmr.env
+ExecStart=/home/fabiano/Documentos/SERVIDOR-DMR/dmr-control-center/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8090
+Restart=on-failure
+RestartSec=3
+StandardOutput=append:/home/fabiano/Documentos/SERVIDOR-DMR/dmr-control-center/logs/control-center.log
+StandardError=append:/home/fabiano/Documentos/SERVIDOR-DMR/dmr-control-center/logs/control-center.log
+
+[Install]
+WantedBy=multi-user.target

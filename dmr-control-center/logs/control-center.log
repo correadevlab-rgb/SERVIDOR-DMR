@@ -1,0 +1,91 @@
+INFO:     Started server process [5958]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8090 (Press CTRL+C to quit)
+INFO:     192.168.0.48:50735 - "GET / HTTP/1.1" 303 See Other
+INFO:     192.168.0.48:50735 - "GET /login HTTP/1.1" 200 OK
+INFO:     192.168.0.48:50735 - "GET /static/vendor/bootstrap.min.css HTTP/1.1" 304 Not Modified
+INFO:     192.168.0.48:50735 - "GET /static/dmr.css HTTP/1.1" 304 Not Modified
+INFO:     192.168.0.48:50735 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     192.168.0.48:50735 - "POST /login HTTP/1.1" 303 See Other
+INFO:     192.168.0.48:50735 - "GET /login?error=Usuario%20ou%20senha%20invalidos. HTTP/1.1" 200 OK
+INFO:     192.168.0.48:52221 - "POST /login HTTP/1.1" 303 See Other
+INFO:     192.168.0.48:52221 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.0.48:52221 - "GET /static/vendor/bootstrap.bundle.min.js HTTP/1.1" 304 Not Modified
+INFO:     192.168.0.48:59540 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     192.168.0.48:65073 - "GET /bridges HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.0.48:49669 - "GET /ipsc HTTP/1.1" 200 OK
+INFO:     192.168.0.48:49669 - "GET /bridges HTTP/1.1" 200 OK
+INFO:     192.168.0.48:49669 - "GET /hblink HTTP/1.1" 200 OK
+INFO:     192.168.0.48:55832 - "GET /bridges HTTP/1.1" 200 OK
+INFO:     192.168.0.48:55832 - "GET /ipsc HTTP/1.1" 200 OK
+INFO:     192.168.0.48:55832 - "GET /hytera HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62392 - "GET /hblink HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62392 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.0.48:64592 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     192.168.0.48:58861 - "GET /webptt-admin HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.0.48:63199 - "GET /hblink HTTP/1.1" 200 OK
+INFO:     192.168.0.48:63199 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.0.48:61777 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     192.168.0.48:63199 - "POST /service/hytera/stop HTTP/1.1" 303 See Other
+INFO:     192.168.0.48:63199 - "GET /?ok=Hytera%20Homebrew%20Bridge%20parado. HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.0.48:55565 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     192.168.0.48:63199 - "GET /ipsc HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.0.48:63199 - "GET /hblink HTTP/1.1" 200 OK
+INFO:     192.168.0.48:63199 - "GET /hytera HTTP/1.1" 200 OK
+INFO:     192.168.0.48:58805 - "GET /ipsc HTTP/1.1" 200 OK
+INFO:     192.168.0.48:64650 - "GET /bridges HTTP/1.1" 200 OK
+INFO:     192.168.0.48:64650 - "GET /hblink HTTP/1.1" 200 OK
+INFO:     192.168.0.48:64650 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.0.48:61175 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     192.168.0.48:64650 - "GET /hblink HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.0.48:64650 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.0.48:64576 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     192.168.0.48:64650 - "GET /hblink HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.0.48:64650 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.0.48:56880 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     192.168.0.48:64650 - "GET /hblink HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.0.48:64650 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.0.48:53838 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     192.168.0.48:52115 - "GET /hblink HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.0.48:62745 - "GET /bridges HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62745 - "GET /ipsc HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62745 - "GET /hytera HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62745 - "GET /ipsc HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62745 - "GET /hytera HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62745 - "GET /ipsc HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62745 - "GET /hytera HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62745 - "GET /ipsc HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62745 - "GET /hytera HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62745 - "GET /ipsc HTTP/1.1" 200 OK
+INFO:     192.168.0.48:62745 - "GET /backups HTTP/1.1" 200 OK
+INFO:     192.168.0.48:51296 - "GET /bridges HTTP/1.1" 200 OK
+INFO:     192.168.0.48:53469 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.0.48:54277 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     192.168.0.48:60580 - "POST /bridges HTTP/1.1" 303 See Other
+INFO:     192.168.0.48:60580 - "GET /bridges?ok=rules.py%20salvo%20e%20HBLink%20reiniciado.%20Backup%3A%20rules.py.20260619-134905.bak HTTP/1.1" 200 OK
+INFO:     192.168.0.48:60580 - "GET / HTTP/1.1" 200 OK
+INFO:     192.168.0.48:50895 - "WebSocket /ws/status" [accepted]
+INFO:     connection open
+INFO:     192.168.0.48:57686 - "GET /bridges HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     192.168.0.48:50862 - "GET /ipsc HTTP/1.1" 200 OK
+INFO:     192.168.0.48:50862 - "GET /hytera HTTP/1.1" 200 OK

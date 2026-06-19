@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Bridges - DMR Control Center{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Bridges e Roteamentos</h1>
+    <p class="muted mb-0">Rotas direcionais de TG. Somente ida significa origem -> destino, sem retorno automatico.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <button class="btn btn-outline-light" type="button" id="add-route">Adicionar rota</button>
+    <button class="btn btn-outline-warning" type="button" id="add-emergency">Criar TG10 Emergencia</button>
+  </div>
+</div>
+
+<form method="post" id="routes-form">
+  <input type="hidden" name="routes_json" id="routes-json">
+  <input type="hidden" name="action" id="routes-action" value="save">
+  <div class="alert alert-info border-0">
+    <strong>Direcao importa:</strong> uma rota TG20 -> TG30 nao cria TG30 -> TG20.
+    Para retorno, escolha <strong>Ida e volta</strong> ou crie outra rota invertida.
+  </div>
+  <div class="dmr-card p-3">
+    <div class="table-responsive">
+      <table class="table align-middle" id="routes-table">
+        <thead>
+          <tr>
+            <th>Nome</th><th>Sistema origem</th><th>TG origem</th><th>TS origem</th>
+            <th>Sistema destino</th><th>TG destino</th><th>TS destino</th><th>Direcao</th><th>Timeout</th><th>Ativo</th><th>Fluxo</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary" data-action="save">Gerar rules.py automaticamente</button>
+      <button class="btn btn-success" data-action="apply">Salvar e reiniciar HBLink</button>
+      <button class="btn btn-outline-info" data-action="preview">Validar/Preview</button>
+      <button class="btn btn-outline-light" data-action="backup">Backup</button>
+    </div>
+  </div>
+</form>
+
+{% if preview %}
+<h2 class="h5 mt-4">Preview rules.py</h2>
+<pre class="code-preview"><code>{{ preview }}</code></pre>
+{% endif %}
+
+<script type="application/json" id="routes-data">{{ routes|tojson }}</script>
+<script type="application/json" id="emergency-data">{{ emergency|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script>
+let routes = JSON.parse(document.getElementById('routes-data').textContent || '[]');
+const emergencyRoutes = JSON.parse(document.getElementById('emergency-data').textContent || '[]');
+const tbody = document.querySelector('#routes-table tbody');
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+}
+
+function directionValue(route) {
+  const value = String(route.direction || route.DIRECTION || 'oneway').toLowerCase();
+  return ['both', 'bidirectional'].includes(value) ? 'both' : 'oneway';
+}
+
+function updateFlow(tr) {
+  const data = {};
+  tr.querySelectorAll('[data-key]').forEach(input => {
+    data[input.dataset.key] = input.type === 'checkbox' ? input.checked : input.value;
+  });
+  const arrow = data.direction === 'both' ? '<->' : '->';
+  const label = data.direction === 'both' ? 'ida e volta' : 'somente ida';
+  tr.querySelector('[data-flow]').innerHTML = `
+    <span class="badge text-bg-secondary">${escapeHtml(data.source_tgid || '?')} ${arrow} ${escapeHtml(data.dest_tgid || '?')}</span>
+    <div class="small text-secondary mt-1">${label}</div>
+  `;
+}
+
+function renderRoutes() {
+  tbody.innerHTML = '';
+  routes.forEach((route, index) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input class="form-control form-control-sm" data-key="name" value="${escapeHtml(route.name || '')}"></td>
+      <td><input class="form-control form-control-sm" data-key="source_system" value="${escapeHtml(route.source_system || 'MASTER-1')}"></td>
+      <td><input class="form-control form-control-sm" data-key="source_tgid" value="${escapeHtml(route.source_tgid || '')}"></td>
+      <td><select class="form-select form-select-sm" data-key="source_ts"><option value="1">1</option><option value="2">2</option></select></td>
+      <td><input class="form-control form-control-sm" data-key="dest_system" value="${escapeHtml(route.dest_system || 'MASTER-1')}"></td>
+      <td><input class="form-control form-control-sm" data-key="dest_tgid" value="${escapeHtml(route.dest_tgid || '')}"></td>
+      <td><select class="form-select form-select-sm" data-key="dest_ts"><option value="1">1</option><option value="2">2</option></select></td>
+      <td>
+        <select class="form-select form-select-sm" data-key="direction">
+          <option value="oneway">Somente ida</option>
+          <option value="both">Ida e volta</option>
+        </select>
+      </td>
+      <td><input class="form-control form-control-sm" data-key="timeout" value="${escapeHtml(route.timeout ?? 2)}"></td>
+      <td class="text-center"><input class="form-check-input" type="checkbox" data-key="active" ${route.active !== false ? 'checked' : ''}></td>
+      <td class="text-nowrap" data-flow></td>
+      <td><button class="btn btn-sm btn-outline-danger" type="button">Excluir</button></td>
+    `;
+    tr.querySelector('[data-key="source_ts"]').value = String(route.source_ts || 1);
+    tr.querySelector('[data-key="dest_ts"]').value = String(route.dest_ts || 1);
+    tr.querySelector('[data-key="direction"]').value = directionValue(route);
+    tr.querySelectorAll('[data-key]').forEach(input => {
+      input.addEventListener('input', () => updateFlow(tr));
+      input.addEventListener('change', () => updateFlow(tr));
+    });
+    tr.querySelector('button').onclick = () => { routes.splice(index, 1); renderRoutes(); };
+    tbody.appendChild(tr);
+    updateFlow(tr);
+  });
+}
+
+function collectRoutes() {
+  return Array.from(tbody.querySelectorAll('tr')).map(tr => {
+    const item = {};
+    tr.querySelectorAll('[data-key]').forEach(input => {
+      item[input.dataset.key] = input.type === 'checkbox' ? input.checked : input.value;
+    });
+    return item;
+  });
+}
+
+document.getElementById('add-route').onclick = () => {
+  routes.push({name: 'TG20_TO_TG30', source_system: 'MASTER-1', dest_system: 'MASTER-1', source_tgid: 20, dest_tgid: 30, source_ts: 1, dest_ts: 1, direction: 'oneway', timeout: 2, active: true});
+  renderRoutes();
+};
+document.getElementById('add-emergency').onclick = () => {
+  routes = collectRoutes().concat(emergencyRoutes);
+  renderRoutes();
+};
+document.querySelectorAll('#routes-form button[data-action]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.getElementById('routes-action').value = button.dataset.action;
+  });
+});
+document.getElementById('routes-form').addEventListener('submit', () => {
+  document.getElementById('routes-json').value = JSON.stringify(collectRoutes());
+});
+renderRoutes();
+</script>
+{% endblock %}

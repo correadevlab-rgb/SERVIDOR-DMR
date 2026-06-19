@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - DMR Control Center</title>
+  <link href="{{ url_for('static', path='vendor/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', path='dmr.css') }}" rel="stylesheet">
+</head>
+<body>
+<main class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+  <div class="dmr-card p-4" style="width: min(420px, 100%);">
+    <h1 class="h3 mb-1">DMR Control Center</h1>
+    <p class="muted mb-4">Acesso administrativo do laboratorio DMR.</p>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <form method="post" action="/login" class="vstack gap-3">
+      <div>
+        <label class="form-label">Usuario</label>
+        <input class="form-control" name="username" value="admin" autocomplete="username" required>
+      </div>
+      <div>
+        <label class="form-label">Senha</label>
+        <input class="form-control" type="password" name="password" autocomplete="current-password" required autofocus>
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Entrar</button>
+    </form>
+    <p class="muted small mt-3 mb-0">Primeiro acesso: senha definida por DMR_ADMIN_PASSWORD ou admin123.</p>
+  </div>
+</main>
+</body>
+</html>

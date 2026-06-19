@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}HBLink - DMR Control Center{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">HBLink MASTER-1</h1>
+    <p class="muted mb-0">Editor visual do hblink.cfg.</p>
+  </div>
+  <form method="post"><input type="hidden" name="action" value="backup"><button class="btn btn-outline-light">Backup</button></form>
+</div>
+
+<form method="post" class="dmr-card p-3 p-lg-4">
+  <input type="hidden" name="action" value="save">
+  <div class="row g-3">
+    {% for field in ['PORT','PASSPHRASE','MAX_PEERS','GROUP_HANGTIME'] %}
+    <div class="col-md-6 col-xl-3">
+      <label class="form-label">{{ field }}</label>
+      <input class="form-control" name="{{ field }}" value="{{ data.get(field, '') }}" required>
+    </div>
+    {% endfor %}
+    <div class="col-md-6 col-xl-3">
+      <label class="form-label">REPEAT</label>
+      <select class="form-select" name="REPEAT">
+        <option value="True" {{ 'selected' if data.get('REPEAT') == 'True' else '' }}>True</option>
+        <option value="False" {{ 'selected' if data.get('REPEAT') == 'False' else '' }}>False</option>
+      </select>
+    </div>
+    {% for field in ['REG_ACL','SUB_ACL','TGID_TS1_ACL','TGID_TS2_ACL'] %}
+    <div class="col-md-6">
+      <label class="form-label">{{ field }}</label>
+      <input class="form-control" name="{{ field }}" value="{{ data.get(field, 'PERMIT:ALL') }}" required>
+      <div class="form-text text-secondary">Exemplos: PERMIT:ALL, DENY:ALL, PERMIT:1,2,3, PERMIT:1-999.</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="d-flex gap-2 mt-4">
+    <button class="btn btn-primary" type="submit">Salvar</button>
+    <button class="btn btn-warning" type="submit" form="restart-hblink">Reiniciar Serviço</button>
+  </div>
+</form>
+<form id="restart-hblink" method="post" action="/service/hblink/restart"></form>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Topologia - DMR Control Center{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 mb-1">Topologia em Tempo Real</h1>
+  <p class="muted mb-0">SLR5100, IPSC2HBP, HBLink, Hytera Bridge e HR1066.</p>
+</div>
+<div class="topology" id="topology">
+  <svg viewBox="0 0 1000 520" preserveAspectRatio="none">
+    <line id="link-slr-ipsc" x1="170" y1="260" x2="410" y2="260" class="link-offline"></line>
+    <line id="link-ipsc-hblink" x1="410" y1="260" x2="590" y2="260" class="link-offline"></line>
+    <line id="link-hblink-hytera" x1="590" y1="260" x2="760" y2="260" class="link-offline"></line>
+    <line id="link-hytera-hr" x1="760" y1="260" x2="920" y2="260" class="link-offline"></line>
+    <line id="link-hblink-webptt" x1="590" y1="260" x2="590" y2="120" class="link-offline"></line>
+  </svg>
+  <div class="node" style="left:4%; top:42%;"><strong>SLR5100</strong><small>Motorola IPSC</small></div>
+  <div class="node" data-node="ipsc2hbp" style="left:32%; top:42%;"><strong>IPSC2HBP</strong><small>ponte Motorola</small><div class="status-pill mt-2"><span class="status-dot"></span><span>OFFLINE</span></div></div>
+  <div class="node" data-node="hblink" style="left:50%; top:42%;"><strong>HBLink</strong><small>master homebrew</small><div class="status-pill mt-2"><span class="status-dot"></span><span>OFFLINE</span></div></div>
+  <div class="node" data-node="webptt" style="left:50%; top:12%;"><strong>WebPTT</strong><small>radio web/mobile</small><div class="status-pill mt-2"><span class="status-dot"></span><span>OFFLINE</span></div></div>
+  <div class="node" data-node="hytera" style="left:68%; top:42%;"><strong>Hytera Bridge</strong><small>homebrew bridge</small><div class="status-pill mt-2"><span class="status-dot"></span><span>OFFLINE</span></div></div>
+  <div class="node" style="left:82%; top:42%;"><strong>HR1066</strong><small>Hytera</small></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function setNode(key, state) {
+  const node = document.querySelector(`[data-node="${key}"]`);
+  if (!node) return;
+  const pill = node.querySelector('.status-pill');
+  pill.className = `status-pill state-${state}`;
+  pill.querySelector('span:last-child').textContent = state;
+}
+function setLine(id, online) {
+  const line = document.getElementById(id);
+  line.setAttribute('class', online ? 'link-online' : 'link-offline');
+}
+const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/status`);
+ws.onmessage = event => {
+  const states = {};
+  JSON.parse(event.data).services.forEach(svc => { states[svc.key] = svc.state; setNode(svc.key, svc.state); });
+  setLine('link-slr-ipsc', states.ipsc2hbp === 'ONLINE');
+  setLine('link-ipsc-hblink', states.ipsc2hbp === 'ONLINE' && states.hblink === 'ONLINE');
+  setLine('link-hblink-hytera', states.hblink === 'ONLINE' && states.hytera === 'ONLINE');
+  setLine('link-hytera-hr', states.hytera === 'ONLINE');
+  setLine('link-hblink-webptt', states.hblink === 'ONLINE' && states.webptt === 'ONLINE');
+};
+</script>
+{% endblock %}

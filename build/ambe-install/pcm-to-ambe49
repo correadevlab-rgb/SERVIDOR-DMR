@@ -1,0 +1,66 @@
+#!/home/fabiano/Documentos/SERVIDOR-DMR/hblink3/venv/bin/python3
+
+import os
+import subprocess
+import sys
+
+from bitarray import bitarray
+from dmr_utils3 import ambe_utils
+
+PCM_BYTES = 320
+DMR72_BYTES = 9
+
+
+def read_exact(stream, size):
+    chunks = []
+    remaining = size
+    while remaining:
+        chunk = stream.read(remaining)
+        if not chunk:
+            return None if not chunks else b''.join(chunks)
+        chunks.append(chunk)
+        remaining -= len(chunk)
+    return b''.join(chunks)
+
+
+def main():
+    encoder = subprocess.Popen(
+        ['/opt/ambe/pcm-to-dmr72'],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=sys.stderr,
+        bufsize=0,
+    )
+
+    try:
+        while True:
+            pcm = read_exact(sys.stdin.buffer, PCM_BYTES)
+            if pcm is None:
+                return 0
+            if len(pcm) != PCM_BYTES:
+                return 0
+
+            encoder.stdin.write(pcm)
+            encoder.stdin.flush()
+
+            dmr72 = read_exact(encoder.stdout, DMR72_BYTES)
+            if dmr72 is None or len(dmr72) != DMR72_BYTES:
+                print('pcm-to-ambe49: encoder closed before returning 9 bytes', file=sys.stderr)
+                return 1
+
+            bits = bitarray(endian='big')
+            bits.frombytes(dmr72)
+            ambe49 = ambe_utils.convert72BitTo49BitAMBE(bits[:72])
+            sys.stdout.buffer.write(ambe49.tobytes())
+            sys.stdout.buffer.flush()
+    finally:
+        if encoder.poll() is None:
+            encoder.terminate()
+            try:
+                encoder.wait(timeout=1.0)
+            except subprocess.TimeoutExpired:
+                encoder.kill()
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

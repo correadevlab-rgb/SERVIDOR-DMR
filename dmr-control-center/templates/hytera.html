@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Hytera - DMR Control Center{% endblock %}
+{% block content %}
+{% set ipsite = data['ip-site-connect'] if data else {} %}
+{% set hb = data['homebrew'] if data else {} %}
+{% set snmp = data['snmp'] if data else {} %}
+<div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Hytera Homebrew Bridge</h1>
+    <p class="muted mb-0">Editor completo do settings.ini.</p>
+  </div>
+  <form method="post"><input type="hidden" name="action" value="backup"><button class="btn btn-outline-light">Backup</button></form>
+</div>
+<form method="post" class="vstack gap-3">
+  <section class="dmr-card p-3">
+    <h2 class="h5">IP Site Connect</h2>
+    <div class="row g-3">
+      <div class="col-md-4"><label class="form-label">ip</label><input class="form-control" name="ip" value="{{ ipsite.get('ip', '0.0.0.0') }}"></div>
+      <div class="col-md-4"><label class="form-label">p2p_port</label><input class="form-control" name="p2p_port" value="{{ ipsite.get('p2p_port', '') }}"></div>
+      <div class="col-md-4"><label class="form-label">dmr_port</label><input class="form-control" name="dmr_port" value="{{ ipsite.get('dmr_port', '') }}"></div>
+      <div class="col-md-4"><label class="form-label">rdac_port</label><input class="form-control" name="rdac_port" value="{{ ipsite.get('rdac_port', '') }}"></div>
+      <div class="col-md-4"><label class="form-label">disable_rdac</label><select class="form-select" name="disable_rdac"><option value="False">False</option><option value="True" {{ 'selected' if ipsite.get('disable_rdac') == 'True' else '' }}>True</option></select></div>
+    </div>
+  </section>
+  <section class="dmr-card p-3">
+    <h2 class="h5">Homebrew</h2>
+    <div class="row g-3">
+      {% for key in ['protocol','master_ip','master_port','password','callsign','repeater_dmr_id','color_code','timeslots','rx_freq','tx_freq','tx_power'] %}
+      <div class="col-md-4"><label class="form-label">{{ key }}</label><input class="form-control" name="{{ key }}" value="{{ hb.get(key, '') }}"></div>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="dmr-card p-3">
+    <h2 class="h5">SNMP</h2>
+    <div class="row g-3">
+      <div class="col-md-4"><label class="form-label">enabled</label><select class="form-select" name="snmp_enabled"><option value="no">no</option><option value="yes" {{ 'selected' if snmp.get('enabled') == 'yes' else '' }}>yes</option></select></div>
+      <div class="col-md-4"><label class="form-label">family</label><input class="form-control" name="snmp_family" value="{{ snmp.get('family', 'public') }}"></div>
+    </div>
+  </section>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-primary" name="action" value="save">Salvar</button>
+    <button class="btn btn-warning" name="action" value="apply">Aplicar</button>
+    <button class="btn btn-outline-warning" type="submit" form="restart-hytera">Reiniciar Serviço</button>
+  </div>
+</form>
+<form id="restart-hytera" method="post" action="/service/hytera/restart"></form>
+{% endblock %}

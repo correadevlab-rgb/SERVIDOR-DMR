@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DMR Control Center{% endblock %}</title>
+  <link href="{{ url_for('static', path='vendor/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', path='dmr.css') }}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg border-bottom border-secondary-subtle">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold text-light" href="/">DMR Control Center</a>
+    <div class="d-flex align-items-center gap-3">
+      <span class="text-secondary small">admin: {{ user }}</span>
+      <a class="btn btn-sm btn-outline-light" href="/logout">Sair</a>
+    </div>
+  </div>
+</nav>
+<div class="container-fluid">
+  <div class="row">
+    <aside class="col-12 col-lg-2 sidebar p-3">
+      {% set path = request.url.path %}
+      <nav class="nav flex-lg-column gap-1">
+        <a class="nav-link {{ 'active' if path == '/' else '' }}" href="/">Dashboard</a>
+        <a class="nav-link {{ 'active' if path.startswith('/hblink') else '' }}" href="/hblink">HBLink</a>
+        <a class="nav-link {{ 'active' if path.startswith('/bridges') else '' }}" href="/bridges">Bridges</a>
+        <a class="nav-link {{ 'active' if path.startswith('/ipsc') else '' }}" href="/ipsc">Motorola IPSC2HBP</a>
+        <a class="nav-link {{ 'active' if path.startswith('/hytera') else '' }}" href="/hytera">Hytera</a>
+        <a class="nav-link {{ 'active' if path.startswith('/topology') else '' }}" href="/topology">Topologia</a>
+        <a class="nav-link {{ 'active' if path.startswith('/logs') else '' }}" href="/logs">Logs</a>
+        <a class="nav-link {{ 'active' if path.startswith('/backups') else '' }}" href="/backups">Backups</a>
+        <a class="nav-link {{ 'active' if path.startswith('/users') else '' }}" href="/users">Usuarios</a>
+        <a class="nav-link {{ 'active' if path.startswith('/webptt-admin') else '' }}" href="/webptt-admin">WebPTT Admin</a>
+      </nav>
+    </aside>
+    <main class="col-12 col-lg-10 p-3 p-lg-4">
+      {% if ok %}<div class="alert alert-success border-0">{{ ok }}</div>{% endif %}
+      {% if error %}<div class="alert alert-danger border-0">{{ error }}</div>{% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<script src="{{ url_for('static', path='vendor/bootstrap.bundle.min.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

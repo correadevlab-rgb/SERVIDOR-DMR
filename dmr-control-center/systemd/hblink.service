@@ -1,0 +1,28 @@
+[Unit]
+Description=HBLink3 DMR Master with WebPTT
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fabiano
+WorkingDirectory=/home/fabiano/Documentos/SERVIDOR-DMR/hblink3
+Environment=WEBPTT_INTERFACE=0.0.0.0
+Environment=WEBPTT_PORT=8080
+Environment=WEBPTT_HTTPS_PORT=8443
+Environment=WEBPTT_RADIO_ID=1234567
+Environment=WEBPTT_TX_SYSTEM=MASTER-1
+Environment=WEBPTT_TX_SLOT=1
+Environment=WEBPTT_CODEC_COMMAND=/opt/ambe/pcm-to-ambe49
+Environment=WEBPTT_CODEC_OUTPUT=ambe49
+Environment=WEBPTT_DECODE_COMMAND=/opt/ambe/dmr72-to-pcm
+Environment=HBLINK_LOG_LEVEL=INFO
+EnvironmentFile=-/home/fabiano/Documentos/SERVIDOR-DMR/dmr-control-center/dmr.env
+ExecStart=/home/fabiano/Documentos/SERVIDOR-DMR/hblink3/venv/bin/python3 bridge.py -c hblink.cfg -r rules.py -l ${HBLINK_LOG_LEVEL} --webptt --webptt-interface ${WEBPTT_INTERFACE} --webptt-port ${WEBPTT_PORT} --webptt-tx-system ${WEBPTT_TX_SYSTEM} --webptt-tx-slot ${WEBPTT_TX_SLOT} --webptt-https-port ${WEBPTT_HTTPS_PORT} --webptt-ssl-cert /home/fabiano/Documentos/SERVIDOR-DMR/certs/webptt.crt --webptt-ssl-key /home/fabiano/Documentos/SERVIDOR-DMR/certs/webptt.key --webptt-codec-command ${WEBPTT_CODEC_COMMAND} --webptt-codec-output ${WEBPTT_CODEC_OUTPUT} --webptt-decode-command ${WEBPTT_DECODE_COMMAND} --webptt-radio-id ${WEBPTT_RADIO_ID}
+Restart=on-failure
+RestartSec=3
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
